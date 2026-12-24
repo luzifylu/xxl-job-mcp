@@ -1,0 +1,29 @@
+{
+  "name": "@luzifylu/xxl-job-mcp",
+  "version": "0.0.1-dev.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "xxl-job-mcp": "dist/index.js"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "node --test tests/*.test.mjs",
+    "check": "biome check src tests"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "~5.9.3",
+    "@biomejs/biome": "^2.3.0"
+  }
+}

@@ -1,0 +1,1 @@
+Use Node.js 24 and pnpm. Run pnpm check, pnpm build and pnpm test before submitting. Keep stdout for MCP. Use synthetic fixtures. Never infer executor capabilities from the Admin version. Document the evidence for every new tag.
