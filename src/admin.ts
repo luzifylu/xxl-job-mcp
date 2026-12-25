@@ -6,6 +6,9 @@ const action = z.enum([
   "create",
   "script",
   "logContent",
+  "scriptRead",
+  "copy",
+  "configRead",
   "update",
   "start",
   "stop",
@@ -28,6 +31,7 @@ export const config = z.strictObject({
   passwordEnv: z.string().min(1),
   groups: z.array(id).nonempty(),
   allow: z.array(action).default([]),
+  confirmWrites: z.boolean().default(false),
   executorVersion: z.enum(["2.4.2", "3.0.0", "3.3.2", "3.5.0"]).optional(),
 });
 type Config = z.infer<typeof config>;
@@ -86,6 +90,17 @@ export class Admin {
       .filter(Boolean);
     ensure(cookies.length, "LOGIN_COOKIE_MISSING");
     this.cookie = cookies.join("; ");
+  }
+  async editor(jobId: number) {
+    // Called only after a scoped job lookup has established the session.
+    ensure(this.cookie, "AUTH_EXPIRED");
+    const response = await this.post("/jobcode", { jobId }, this.cookie);
+    ensure(
+      response.ok &&
+        response.headers.get("content-type")?.includes("text/html"),
+      "UNSUPPORTED_HISTORY_PAGE",
+    );
+    return response.text();
   }
   async request(path: string, form: Form, write = false) {
     for (let attempt = 0; attempt < 2; attempt++) {

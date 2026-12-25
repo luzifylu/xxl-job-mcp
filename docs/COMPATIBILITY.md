@@ -48,3 +48,7 @@ The follow-up used matching Admin and executor versions. Each test created a sto
 | GLUE_PYTHON2 | Mode absent | Storage only |
 
 Node.js 18 refers to the isolated executor runtime. The MCP server ran on Node.js 24. The test executor mapped python to Python 3, so these runs provide no evidence about Python 2.
+
+## Configuration and version history
+
+Both 2.4.2 and 3.5.0 passed a live same-group test. We patched a stopped task while preserving its original parameters, saved Python source twice, retrieved a historical revision containing literal HTML entities, restored it and checked the third revision against the original source. Copies of BEAN and Python jobs were stopped, without parameters, alert recipients or child IDs. All temporary jobs were deleted. Form approval was tested using an MCP test client, not a specific desktop application.

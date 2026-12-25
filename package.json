@@ -1,6 +1,6 @@
 {
   "name": "@luzifylu/xxl-job-mcp",
-  "version": "0.0.1-dev.0",
+  "version": "0.1.0-rc.1",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -22,12 +22,13 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
+    "parse5": "7.3.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.3.0",
     "@types/node": "^24",
-    "typescript": "~5.9.3",
-    "@biomejs/biome": "^2.3.0"
+    "typescript": "~5.9.3"
   },
   "description": "MCP tools for XXL-JOB Admin, scheduled tasks and execution logs",
   "repository": {

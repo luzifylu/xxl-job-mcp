@@ -18,6 +18,7 @@ if (from === "--admin-config") {
       usernameEnv: "XXL_TEST_USER",
       passwordEnv: "XXL_TEST_PASSWORD",
       allow: ["create"],
+      confirmWrites: true,
     },
   };
   console.log(

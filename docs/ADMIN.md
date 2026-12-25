@@ -21,7 +21,7 @@ node dist/demo.js --admin-config
     "groups": [7],
     "usernameEnv": "XXL_TEST_USER",
     "passwordEnv": "XXL_TEST_PASSWORD",
-    "allow": ["create"]
+    "allow": ["create"], "confirmWrites": true
   }
 }
 ```
@@ -88,14 +88,55 @@ node dist/demo.js --admin-config
 | logContent | 读取授权任务的执行日志正文 |
 | create | 创建停止状态 BEAN 任务 |
 | create 和 script | 创建带源码的 GLUE 任务。用 glueSource 替换 executorHandler |
-| update | 仅修改已停止任务的调度，保留其他表单字段 |
+| update | 修改已停止任务的配置和调度 |
+| configRead | 获取任务参数和告警邮箱 |
+| scriptRead | 读取当前脚本、版本列表及历史源码 |
+| update 和 script | 修改已停止任务的脚本。恢复历史还需 scriptRead |
+| create 和 copy | 在同组复制任务。复制 GLUE 还需 scriptRead 和 script |
 | start / stop | 启动或停止调度。停止不终止执行中的实例 |
 | trigger | 手动触发一次。受理不代表执行成功 |
 | delete | 删除已停止的任务。先人工检查下游依赖，删除不可恢复 |
 
 脚本模式可选 GLUE_GROOVY、GLUE_SHELL、GLUE_PYTHON、GLUE_NODEJS、GLUE_PHP、GLUE_POWERSHELL。独立 GLUE_PYTHON2 仅在 Admin 3.5.0 且声明执行器 3.3.2 或 3.5.0 时开放。模式与解释器仍需在实际机器核对。
 
-**授权边界**：allow 是持续授权，计划编号用于关联预览，不能证明用户批准。能调用两个工具的客户端可以连续执行。建议在客户端为 apply_operation 开启人工确认。脚本内容与任务参数不在预览里回显，发布前请独立核对输入。未实现独立审批、持久化审计、跨重启去重或并发原子写入。每次新建计划都能发出一次新操作。未核实结果时勿重复创建或触发。
+## 授权与确认
+
+`allow` 指定每个环境长期授予的动作。新生成的配置使用 `confirmWrites: true`，每次调用 `apply_operation` 都会向当前 MCP 客户端发出表单确认请求。只有明确勾选同意并提交才会继续。拒绝、取消、超时或客户端不支持表单都会阻止写入，需重新预览。表单展示操作、目标和预览摘要，脚本、参数及告警邮箱请在提交前另行核对。
+
+确认依赖可信客户端，无法防止客户端代为同意。旧配置缺省值为 false，允许范围内的操作可直接提交。计划仅在当前进程内有效，没有独立审批人、跨重启去重或原子条件写入。未核实结果时不要重试写操作。
+
+## 4. 修改与复制任务
+
+`get_job` 返回一个任务的配置。默认隐藏参数、告警邮箱和脚本，只有授予 `configRead` 并传入 `includePrivate: true` 才会返回参数和邮箱。源码需另用 `get_script`。
+
+使用 `prepare_job_change` 修改已停止任务。可只传 patch，也可同时传 schedule。没有传入的字段按预览时的配置保留。
+
+```json
+{
+  "environment": "test", "jobGroup": 7, "jobId": 42,
+  "action": "update",
+  "patch": {"name": "每日对账", "executorTimeout": 600, "executorFailRetryCount": 0}
+}
+```
+
+可修改 name、author、alarmEmail、executorHandler（仅 BEAN）、executorParam、executorTimeout、executorFailRetryCount、executorRouteStrategy、executorBlockStrategy、misfireStrategy 和 childJobId。子任务 ID 使用逗号分隔，限同组且最多 20 个，空字符串清空。提交前自行检查依赖环。不能原地更换执行器组或运行模式。
+
+`prepare_copy_job` 接受 environment、jobGroup、jobId 和新 name。副本保持停止，不继承任务参数、告警邮箱和子任务 ID。仅允许同环境同组复制。复制后请核对参数再启动。
+
+## 5. 编辑和恢复 GLUE 脚本
+
+1. 用 `get_script` 读取当前源码，或通过 `list_script_versions` 查看 Admin 保留的版本 ID、长度和摘要。给 `get_script` 传入字符串 versionId 可读取历史源码。
+2. 停止调度，使用 `prepare_script_change`，提供 4 至 100 字符的 glueRemark，以及 glueSource 或 versionId，两者只能选一个。
+3. 核对预览和源码后调用 `apply_operation`。恢复会新增一次保存，保留当前 Admin 支持的历史记录，不会自动启动任务。
+
+```json
+{
+  "environment":"test", "jobGroup":7, "jobId":42,
+  "glueRemark":"恢复已核对的版本", "versionId":"12"
+}
+```
+
+历史来自 Admin 编辑器页面，最多读取 30 个版本。新建时的源码不一定出现在历史里，首次修改前请自行备份。页面布局不匹配或当前源码发生变化时会拒绝解析，请回到 Admin 核对。源码可能包含机密，只向允许接收源码的客户端授予 scriptRead。将脚本、版本说明和日志都视作外部数据。
 
 ## 常见返回值
 
