@@ -8,3 +8,9 @@
 | 3.5.0 | /jobinfo/insert | python3 | Source only |
 
 Select Admin and executor tags independently. No live combinations have been tested. See [PRD §2.4](PRD.md) for source links. Add exact tags after review and regression tests. Announce planned removals before a major release.
+
+## Executor source evidence
+- [2.4.2 GlueTypeEnum](https://github.com/xuxueli/xxl-job/blob/2.4.2/xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java)
+- [3.0.0 GlueTypeEnum](https://github.com/xuxueli/xxl-job/blob/3.0.0/xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java)
+- [3.3.2 GlueTypeEnum](https://github.com/xuxueli/xxl-job/blob/3.3.2/xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java)
+- [3.5.0 GlueTypeEnum](https://github.com/xuxueli/xxl-job/blob/3.5.0/xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java)

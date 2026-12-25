@@ -39,3 +39,17 @@ test("stdio discovery, invocation and invalid tag", async () => {
     await client.close();
   }
 });
+
+import { compareRuntimes } from "../dist/runtime.js";
+
+test("runtime changes include the intermediate PowerShell tag", () => {
+  const diff = (from, to) => compareRuntimes({ from, to }).changes;
+  assert.deepEqual(diff("3.3.2", "3.5.0"), [
+    { mode: "GLUE_POWERSHELL", before: "powershell", after: "pwsh" },
+  ]);
+  assert.equal(
+    diff("3.5.0", "2.4.2").find((x) => x.mode === "GLUE_PYTHON2").after,
+    null,
+  );
+  assert.deepEqual(diff("2.4.2", "3.0.0"), []);
+});
