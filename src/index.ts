@@ -2,11 +2,12 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import { environments } from "./admin.js";
 import { describeVersions, versions } from "./profiles.js";
-
 import { compareRuntimes, runtimeInput } from "./runtime.js";
+import { liveTools } from "./tools.js";
 
-const server = new McpServer({ name: "xxl-job-mcp", version: "0.0.1-dev.0" });
+const server = new McpServer({ name: "xxl-job-mcp", version: "0.1.0-rc.1" });
 server.registerTool(
   "describe_versions",
   {
@@ -42,4 +43,10 @@ server.registerTool(
     };
   },
 );
+try {
+  liveTools(server, environments(process.env));
+} catch {
+  console.error("Check XXL_JOB_ENVIRONMENTS and credential variables");
+  process.exit(1);
+}
 await server.connect(new StdioServerTransport());

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Compatibility](docs/COMPATIBILITY.md) · [Roadmap](docs/ROADMAP.md)
 
-Compare Python and PowerShell interpreter commands before upgrading an XXL-JOB executor. Look up Admin routes independently of executor versions. This unofficial offline preview needs no credentials. Live job management is planned. This project has no npm release yet.
+Compare Python and PowerShell interpreter commands before upgrading an XXL-JOB executor. Look up Admin routes independently of executor versions. Offline mode needs no credentials. For experimental Admin access, run `node dist/demo.js --admin-config` after building. Configure credentials, group IDs and actions in the generated client settings. See [Admin guide](docs/ADMIN.md). Live BEAN runs passed for 2.4.2 and 3.5.0 with matching executors. Groovy, Shell, Python 3, Node.js and PHP scripts ran successfully on both tags. The optional logContent permission enables paged executor output via get_job_log. Keyword redaction can miss sensitive data. Use an isolated test instance. You can patch stopped tasks, copy tasks within a group, inspect GLUE revisions and restore a version as a new save. Generated configurations enable `confirmWrites`, requiring form elicitation on a trusted MCP client. Existing configurations without that option retain standing grants. This project has no npm release yet.
 
 ## Run your first comparison
 

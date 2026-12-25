@@ -16,3 +16,4 @@ jobs:
       - run: pnpm build
       - run: pnpm test
       - run: pnpm demo
+      - run: npm run test:package

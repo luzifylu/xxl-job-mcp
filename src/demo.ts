@@ -8,7 +8,38 @@ const server = {
   args: [fileURLToPath(new URL("./index.js", import.meta.url))],
 };
 const [from = "2.4.2", to = "3.5.0"] = process.argv.slice(2);
-if (from === "--config") {
+if (from === "--admin-config") {
+  const settings = {
+    test: {
+      url: "https://admin.example.invalid/xxl-job-admin",
+      version: "3.5.0",
+      executorVersion: "3.5.0",
+      groups: [7],
+      usernameEnv: "XXL_TEST_USER",
+      passwordEnv: "XXL_TEST_PASSWORD",
+      allow: ["create"],
+      confirmWrites: true,
+    },
+  };
+  console.log(
+    JSON.stringify(
+      {
+        mcpServers: {
+          "xxl-job": {
+            ...server,
+            env: {
+              XXL_JOB_ENVIRONMENTS: JSON.stringify(settings),
+              XXL_TEST_USER: "<username>",
+              XXL_TEST_PASSWORD: "<password>",
+            },
+          },
+        },
+      },
+      null,
+      2,
+    ),
+  );
+} else if (from === "--config") {
   console.log(JSON.stringify({ mcpServers: { "xxl-job": server } }, null, 2));
 } else {
   const client = new Client({ name: "xxl-job-demo", version: "1.0.0" });
