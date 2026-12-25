@@ -40,6 +40,16 @@ for (const version of ["2.4.2", "3.5.0"])
           res.writeHead(302, { location: "/login" });
           return res.end();
         }
+        if (req.url === "/joblog/logDetailCat") {
+          assert.equal(args.logId, "3");
+          assert.equal(args.fromLineNum, "1");
+          return success({
+            fromLineNum: 1,
+            toLineNum: 3,
+            logContent: "first\npassword=secret\nlast\n",
+            end: true,
+          });
+        }
         if (req.url.endsWith("/pageList")) {
           assert.ok(modern ? "pagesize" in args : "length" in args);
           if (req.url === "/jobgroup/pageList")
@@ -96,6 +106,7 @@ for (const version of ["2.4.2", "3.5.0"])
       usernameEnv: "TEST_USER",
       passwordEnv: "TEST_PASS",
       allow: [
+        "logContent",
         "create",
         "script",
         "update",
@@ -175,6 +186,19 @@ for (const version of ["2.4.2", "3.5.0"])
         (await call("list_job_logs", { jobGroup: 7 })).items.length,
         1,
       );
+      const args = { jobGroup: 7, jobId: 42, logId: 3, maxLines: 2 };
+      await call(
+        "get_job_log",
+        { ...args, environment: "restricted" },
+        "DENIED",
+      );
+      await call("get_job_log", { ...args, jobGroup: 8 }, "GROUP_DENIED");
+      await call("get_job_log", { ...args, jobId: 43 }, "LOG_NOT_FOUND");
+      await call("get_job_log", { ...args, logId: 4 }, "LOG_NOT_FOUND");
+      const log = await call("get_job_log", args);
+      assert.deepEqual(log.lines, ["first", "[REDACTED]"]);
+      assert.equal(log.nextLineNum, 3);
+      assert.equal(log.end, false);
       const change = (action, extra = {}) =>
         call("prepare_job_change", {
           jobGroup: 7,

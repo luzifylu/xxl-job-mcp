@@ -5,6 +5,7 @@ export const id = z.number().int().positive().max(2147483647);
 const action = z.enum([
   "create",
   "script",
+  "logContent",
   "update",
   "start",
   "stop",

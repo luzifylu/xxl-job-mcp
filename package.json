@@ -16,7 +16,9 @@
     "demo": "node dist/demo.js",
     "start": "node dist/index.js",
     "test": "node --test tests/*.test.mjs",
-    "check": "biome check src tests"
+    "check": "biome check src tests scripts",
+    "prepack": "tsc",
+    "test:package": "node scripts/check-package.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
@@ -26,5 +28,18 @@
     "@types/node": "^24",
     "typescript": "~5.9.3",
     "@biomejs/biome": "^2.3.0"
-  }
+  },
+  "description": "MCP tools for XXL-JOB Admin, scheduled tasks and execution logs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luzifylu/xxl-job-mcp.git"
+  },
+  "files": [
+    "dist/*.js",
+    "docs/*.md",
+    "README.en.md",
+    "examples/mcp.json",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ]
 }

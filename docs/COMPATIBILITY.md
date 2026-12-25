@@ -31,4 +31,20 @@ Each run used an isolated MySQL 8.0.34 database seeded with the corresponding up
 3. For BEAN only, start and stop scheduling, trigger once and verify both result codes and the executor completion marker.
 4. Delete only the newly created tasks and confirm that only seeded jobs remain.
 
-Both tags stored Groovy, Shell, Python, Node.js, PowerShell and PHP source. The 3.5.0 run also stored GLUE_PYTHON2. No GLUE scripts were executed. Neither runtime availability nor script syntax was tested. Automatic periodic firing, third-party executors, proxy authentication and mixed versions remain unverified. The Python commands in the table come from source inspection.
+Both tags stored Groovy, Shell, Python, Node.js, PowerShell and PHP source. The 3.5.0 run also stored GLUE_PYTHON2. This first run checked storage only. See the follow-up execution checks below. Automatic periodic firing, third-party executors, proxy authentication and mixed versions remain unverified. The Python commands in the table come from source inspection.
+
+## Script execution and log retrieval
+
+The follow-up used matching Admin and executor versions. Each test created a stopped task with schedule NONE, triggered it once, checked the callback, fetched logs two lines at a time until end, verified a unique script output and deleted the task. All ten runs returned triggerCode 200 and handleCode 200.
+
+| Runtime | 2.4.2 | 3.5.0 |
+| --- | --- | --- |
+| Groovy | Passed | Passed |
+| Shell (bash) | Passed | Passed |
+| Python 3.12.3 | Passed via python alias | Passed via python3 |
+| Node.js 18.19.1 | Passed | Passed |
+| PHP 8.3.6 | Passed | Passed |
+| PowerShell | Storage only | Storage only |
+| GLUE_PYTHON2 | Mode absent | Storage only |
+
+Node.js 18 refers to the isolated executor runtime. The MCP server ran on Node.js 24. The test executor mapped python to Python 3, so these runs provide no evidence about Python 2.
