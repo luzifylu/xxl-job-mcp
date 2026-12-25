@@ -1,10 +1,28 @@
-# XXL-JOB MCP
+<div align="center">
+<img src="assets/logo.svg" width="88" alt="XXL-JOB MCP">
+<h1>XXL-JOB MCP</h1>
+<p>Manage jobs, inspect execution logs and restore GLUE scripts from an MCP client.</p>
 
-[简体中文](README.md) · [Compatibility](docs/COMPATIBILITY.md) · [Roadmap](docs/ROADMAP.md)
+[简体中文](README.md) · [Download v0.1.0](https://github.com/luzifylu/xxl-job-mcp/releases/tag/v0.1.0) · [Compatibility](docs/COMPATIBILITY.md)
+</div>
 
-Compare Python and PowerShell interpreter commands before upgrading an XXL-JOB executor. Look up Admin routes independently of executor versions. Offline mode needs no credentials. For experimental Admin access, run `node dist/demo.js --admin-config` after building. Configure credentials, group IDs and actions in the generated client settings. See [Admin guide](docs/ADMIN.md). Live BEAN runs passed for 2.4.2 and 3.5.0 with matching executors. Groovy, Shell, Python 3, Node.js and PHP scripts ran successfully on both tags. The optional logContent permission enables paged executor output via get_job_log. Keyword redaction can miss sensitive data. Use an isolated test instance. You can patch stopped tasks, copy tasks within a group, inspect GLUE revisions and restore a version as a new save. Generated configurations enable `confirmWrites`, requiring form elicitation on a trusted MCP client. Existing configurations without that option retain standing grants. This project has no npm release yet.
+![Python task lifecycle](assets/demo.gif)
 
-## Run your first comparison
+Replay of real MCP responses from XXL-JOB 3.5.0. We created a stopped Python task, triggered it once, checked both return codes and read the expected output from log 8.
+
+## Install
+
+Use Node.js 24. Import the MCPB asset from the release in a compatible client, or install the tarball in an empty directory:
+
+```sh
+npm install https://github.com/luzifylu/xxl-job-mcp/releases/download/v0.1.0/luzifylu-xxl-job-mcp-0.1.0.tgz
+node node_modules/@luzifylu/xxl-job-mcp/dist/demo.js
+node node_modules/@luzifylu/xxl-job-mcp/dist/demo.js --admin-config
+```
+
+The offline demo needs no credentials. The last command prints a local client configuration. Replace placeholders before use. For MCPB, use the environment object from the [Admin guide](docs/ADMIN.md) and the separate credential fields. Start with an isolated Admin instance. Grant only the necessary actions and use a trusted client that supports form elicitation.
+
+## Build from source
 
 Use Git, Node.js 24 and pnpm 11.25.0.
 

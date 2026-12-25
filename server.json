@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.luzifylu/xxl-job-mcp",
+  "title": "XXL-JOB MCP",
+  "description": "Manage XXL-JOB tasks, inspect execution logs and restore GLUE scripts over stdio.",
+  "repository": {
+    "url": "https://github.com/luzifylu/xxl-job-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/luzifylu/xxl-job-mcp/releases/download/v0.1.0/xxl-job-mcp-0.1.0.mcpb",
+      "fileSha256": "0cd8b32ac239d72cf0ea461649d3541eb54433c55dc61aaae87b4fd8cd1da54b",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

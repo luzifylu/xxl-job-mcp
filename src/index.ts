@@ -7,7 +7,7 @@ import { describeVersions, versions } from "./profiles.js";
 import { compareRuntimes, runtimeInput } from "./runtime.js";
 import { liveTools } from "./tools.js";
 
-const server = new McpServer({ name: "xxl-job-mcp", version: "0.1.0-rc.1" });
+const server = new McpServer({ name: "xxl-job-mcp", version: "0.1.0" });
 server.registerTool(
   "describe_versions",
   {

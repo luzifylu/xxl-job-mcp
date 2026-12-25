@@ -1,0 +1,26 @@
+name: Publish MCP Registry entry
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'luzifylu/xxl-job-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release and publisher
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "$(jq -r '.packages[0].identifier' server.json)" -o release.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  release.mcpb" | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  publisher.tar.gz" | sha256sum -c -
+          tar -xzf publisher.tar.gz mcp-publisher
+      - name: Submit server.json
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

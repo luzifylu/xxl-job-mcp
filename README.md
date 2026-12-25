@@ -1,91 +1,73 @@
-# XXL-JOB MCP
+<div align="center">
+<img src="assets/logo.svg" width="88" alt="XXL-JOB MCP">
+<h1>XXL-JOB MCP</h1>
+<p>在 AI 客户端里管理定时任务、排查执行失败、恢复 GLUE 脚本。</p>
 
-[English](README.en.md) · [版本依据](docs/COMPATIBILITY.md) · [开发进度](https://github.com/luzifylu/xxl-job-mcp/milestone/1)
+[![CI](https://github.com/luzifylu/xxl-job-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/luzifylu/xxl-job-mcp/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/luzifylu/xxl-job-mcp)](https://github.com/luzifylu/xxl-job-mcp/releases/latest)
+[![License](https://img.shields.io/badge/license-Apache--2.0-147d74)](LICENSE)
 
-**用 MCP 查询 XXL-JOB 任务、预览调度，按授权创建或管理任务。** 支持分别配置多个测试环境和执行器组。
+[English](README.en.md) · [下载安装包](https://github.com/luzifylu/xxl-job-mcp/releases/tag/v0.1.0) · [接入调度中心](docs/ADMIN.md) · [兼容矩阵](docs/COMPATIBILITY.md)
+</div>
 
-> 当前为开发预览版。在 2.4.2 和 3.5.0 的同版本执行器上，已实测 BEAN、Groovy、Shell、Python 3、Node.js 和 PHP 任务。[查看实测范围](docs/COMPATIBILITY.md)。尚未发布 npm 包。请先在隔离测试环境使用。
+> 帮我在测试环境创建一个 Python 任务，保持停止。手动跑一次，检查输出里有没有 Report ready。
 
-## 接入调度中心
+![创建 Python 任务、触发并读取执行日志](assets/demo.gif)
 
-完成下方安装后，运行 `node dist/demo.js --admin-config`，按[接入指南](docs/ADMIN.md)配置地址、账号、组 ID 和动作权限。重载客户端后可以这样问：
-
-> 在 test 环境查一下 7 号执行器组有哪些任务，列出最近的执行结果。若已授权 logContent，读取指定任务的执行日志并分析。
-
-> 帮我预览一个每天凌晨 2 点执行的 dailyReport 任务，先不要提交。
-
-> 复制 test 环境中 7 号组的任务 42，新任务叫“日报验证”，保持停止。列出复制时清空的字段。
-
-> 列出这个 Python 任务的历史版本。读取我指定的版本，预览恢复操作，暂不提交。
-
-写操作分为预览和执行。新生成的配置启用 `confirmWrites`，执行前需要客户端显示 MCP 确认表单。请使用支持该功能的可信客户端。旧配置未设置此项时，原有持续授权保持生效。
-
-## 无账号试用
-
-例如，从 2.4.2 升到 3.5.0，同一个 Python 任务会改用哪个命令？运行下面的示例就能看到这三处变化。
-
-| GLUE | 2.4.2 | 3.5.0 |
-| --- | --- | --- |
-| GLUE_PYTHON | `python` | `python3` |
-| GLUE_PYTHON2 | — | `python` |
-| GLUE_POWERSHELL | `powershell` | `pwsh` |
-
-如果机器上只装了 `powershell`，升级前需要确认执行器进程能否找到 `pwsh`。表中的命令来自上游源码，工具不会检查你的机器。破折号表示该版本没有这个独立模式。
-
-
+上图根据 XXL-JOB 3.5.0 的真实 MCP 调用结果重绘。任务 24 的调度和执行结果均为 200，工具从日志 8 读到了预期输出。测试任务已删除。
 
 ## 第一次使用
 
-### 1. 在终端试跑
+准备 Node.js 24。任选一种方式启动，离线试用无需账号。这个非官方项目尚未在 npm 公共仓库发布，请勿安装同名包。
 
-准备 Git、Node.js 24 和 pnpm 11.25.0。只有 Node.js 时，可先用 `npm install -g pnpm@11.25.0` 安装 pnpm。
+**支持 MCPB 的客户端**：下载 [xxl-job-mcp-0.1.0.mcpb](https://github.com/luzifylu/xxl-job-mcp/releases/download/v0.1.0/xxl-job-mcp-0.1.0.mcpb)，用客户端导入。离线试用时保留环境配置 `{}`。
+
+**终端或其他 stdio 客户端**：在空目录执行以下命令。安装包来自本项目的 GitHub Release，依赖由 npm 安装。
+
+```sh
+npm install https://github.com/luzifylu/xxl-job-mcp/releases/download/v0.1.0/luzifylu-xxl-job-mcp-0.1.0.tgz
+node node_modules/@luzifylu/xxl-job-mcp/dist/demo.js 3.3.2 3.5.0
+```
+
+预期看到 PowerShell 的命令从 `powershell` 变为 `pwsh`。接下来生成客户端配置：
+
+```sh
+node node_modules/@luzifylu/xxl-job-mcp/dist/demo.js --admin-config
+```
+
+将输出中的示例值换成本机配置，合并到客户端的 `mcpServers`。如果只想查询版本，把最后一个参数换成 `--config`。
+
+## 连接 XXL-JOB Admin
+
+按[接入指南](docs/ADMIN.md)配置 URL、准确版本、执行器组、账号和允许的操作。MCPB 用户将环境对象填入 **Environment JSON**，凭证填入单独的用户名和密码框，环境变量名沿用示例中的 `XXL_TEST_USER` 和 `XXL_TEST_PASSWORD`。
+
+| 你可以这样问 | 用到的工具 |
+| --- | --- |
+| 测试环境的 7 号组有哪些任务？ | `list_jobs`、`get_job` |
+| 这个 Cron 接下来五次什么时候执行？ | `preview_schedule` |
+| 复制任务 42，新任务保持停止。 | `prepare_copy_job` |
+| 找出最近失败的一次执行，读取最后几行日志。 | `list_job_logs`、`get_job_log` |
+| 查看脚本历史，预览恢复指定版本。 | `list_script_versions`、`prepare_script_change` |
+
+写入需要先预览，再通过 `apply_operation` 提交。新生成的配置会要求客户端显示确认表单。请先在隔离环境使用，按需授予写入、源码与日志权限。日志关键词过滤可能遗漏敏感信息。
+
+## 实测范围
+
+XXL-JOB 2.4.2 和 3.5.0 搭配同版本执行器，已验证 BEAN、Groovy、Shell、Python 3、Node.js 和 PHP 的执行。PowerShell 和独立 Python 2 模式只验证配置保存。其他版本请参阅[兼容矩阵](docs/COMPATIBILITY.md)。
+
+## 从源码开发
 
 ```sh
 git clone https://github.com/luzifylu/xxl-job-mcp.git
 cd xxl-job-mcp
 pnpm install --frozen-lockfile
 pnpm build
+pnpm test
 pnpm demo
 ```
 
-演示会自动启动 MCP 服务、调用工具、打印 JSON 后退出。看到 `changes` 中列出上表三项就表示成功。无需先配置 AI 客户端。
+使用 pnpm 11.25.0。运行 `pnpm start` 后服务会等待客户端的标准输入。要查看示例输出，请使用 `pnpm demo`。
 
-想换版本？在项目目录运行 `pnpm demo 3.3.2 3.5.0`。这次只有 PowerShell 的命令变化。可选版本为 `2.4.2`、`3.0.0`、`3.3.2`、`3.5.0`。
-
-### 2. 仅接入离线工具
-
-在项目目录运行：
-
-```sh
-node dist/demo.js --config
-```
-
-它会生成含本机绝对路径的 JSON，**不会修改客户端设置**。
-
-- 支持 `mcpServers` 的客户端：把生成的 `xxl-job` 条目合并到已有的 `mcpServers` 中，保留其他服务。[查看配置格式](examples/mcp.json)
-- 使用图形界面的客户端：添加本地 stdio 服务，名称填 `xxl-job`，命令填生成的 `command`，参数填 `args` 中的入口文件路径。无需环境变量。
-
-保存并重新加载客户端。工具列表应出现 `compare_runtimes` 和 `describe_versions`。
-
-### 3. 试着问
-
-> 调用 compare_runtimes，比较执行器从 3.3.2 升到 3.5.0 后，哪些 GLUE 脚本需要检查？
-
-> 调用 describe_versions，Admin 是 3.5.0，执行器还是 2.4.2。新增任务走哪个接口？Python 任务使用什么命令？
-
-第二个问题应返回 `/jobinfo/insert` 和 `python`。Admin 与执行器版本分别填写，不能据此推断目标机器的 Python 版本。
-
-## 常见问题
-
-| 现象 | 处理方式 |
-| --- | --- |
-| 找不到 dist/demo.js | 在项目根目录执行 `pnpm build` |
-| 启动服务后没有提示 | stdio 服务等待客户端请求。想直接看结果，用 `pnpm demo` |
-| 客户端找不到工具 | 确认本机示例能跑通。移动项目或切换 Node.js 后重新生成配置并重载客户端 |
-| 没有我的版本 | [提交版本需求](https://github.com/luzifylu/xxl-job-mcp/issues/new?template=compatibility.md)，写明 Admin 和执行器版本，请勿附带账号或真实日志 |
-
-## 项目与贡献
-
-[路线图](docs/ROADMAP.md) · [需求文档](docs/PRD.md) · [架构](docs/ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
+[路线图](docs/ROADMAP.md) · [架构](docs/ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
 
 参考 [mcp-xxl-job](https://github.com/shaguocgl/mcp-xxl-job) 的产品思路，独立实现。采用 [Apache-2.0](LICENSE)。

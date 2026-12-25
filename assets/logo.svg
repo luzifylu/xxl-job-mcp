@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="XXL-JOB MCP">
+<rect width="128" height="128" rx="32" fill="#0b1c30"/>
+<g fill="none" stroke-linecap="round">
+<path d="M34 33A43 43 0 1 1 34 95" stroke="#4de3be" stroke-width="11"/>
+<path d="M18 47L52 81M18 81L52 47" stroke="#fff" stroke-width="11"/>
+<path d="M68 39V63L84 73" stroke="#4de3be" stroke-width="9" stroke-linejoin="round"/>
+</g></svg>

@@ -1,0 +1,52 @@
+{
+  "manifest_version": "0.3",
+  "name": "xxl-job-mcp",
+  "display_name": "XXL-JOB MCP",
+  "version": "0.1.0",
+  "description": "Manage XXL-JOB tasks, GLUE revisions and execution logs over stdio.",
+  "author": {
+    "name": "luzifylu"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/luzifylu/xxl-job-mcp",
+  "icon": "assets/logo.png",
+  "compatibility": {
+    "runtimes": {
+      "node": ">=24"
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "XXL_JOB_ENVIRONMENTS": "${user_config.environments}",
+        "XXL_TEST_USER": "${user_config.username}",
+        "XXL_TEST_PASSWORD": "${user_config.password}"
+      }
+    }
+  },
+  "user_config": {
+    "environments": {
+      "type": "string",
+      "title": "Environment JSON",
+      "description": "Use {} for offline mode. Use XXL_TEST_USER and XXL_TEST_PASSWORD as the usernameEnv and passwordEnv keys.",
+      "default": "{}"
+    },
+    "username": {
+      "type": "string",
+      "title": "Admin username",
+      "description": "Leave empty in offline mode."
+    },
+    "password": {
+      "type": "string",
+      "title": "Admin password",
+      "description": "Leave empty in offline mode.",
+      "sensitive": true
+    }
+  }
+}

@@ -1,7 +1,6 @@
 {
   "name": "@luzifylu/xxl-job-mcp",
-  "version": "0.1.0-rc.1",
-  "private": true,
+  "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
   "bin": {
@@ -41,6 +40,12 @@
     "README.en.md",
     "examples/mcp.json",
     "SECURITY.md",
-    "CHANGELOG.md"
-  ]
+    "CHANGELOG.md",
+    "assets/logo.svg",
+    "assets/demo.gif"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.luzifylu/xxl-job-mcp"
 }
