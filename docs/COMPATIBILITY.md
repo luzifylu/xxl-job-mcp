@@ -14,3 +14,5 @@ Select Admin and executor tags independently. No live combinations have been tes
 - [3.0.0 GlueTypeEnum](https://github.com/xuxueli/xxl-job/blob/3.0.0/xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java)
 - [3.3.2 GlueTypeEnum](https://github.com/xuxueli/xxl-job/blob/3.3.2/xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java)
 - [3.5.0 GlueTypeEnum](https://github.com/xuxueli/xxl-job/blob/3.5.0/xxl-job-core/src/main/java/com/xxl/job/core/glue/GlueTypeEnum.java)
+
+Admin tools use explicit 2.4.2 and 3.5.0 contracts, tested against mock HTTP endpoints through stdio. No live deployment verified.

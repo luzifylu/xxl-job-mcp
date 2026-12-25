@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Compatibility](docs/COMPATIBILITY.md) · [Roadmap](docs/ROADMAP.md)
 
-Compare Python and PowerShell interpreter commands before upgrading an XXL-JOB executor. Look up Admin routes independently of executor versions. This unofficial offline preview needs no credentials. Live job management is planned. This project has no npm release yet.
+Compare Python and PowerShell interpreter commands before upgrading an XXL-JOB executor. Look up Admin routes independently of executor versions. Offline mode needs no credentials. For experimental Admin access, run `node dist/demo.js --admin-config` after building. Configure credentials, group IDs and actions in the generated client settings. See [Admin guide](docs/ADMIN.md). Only mock integration tests have run for 2.4.2 and 3.5.0. Use an isolated test instance. Require client approval for `apply_operation` because action grants persist. This project has no npm release yet.
 
 ## Run your first comparison
 
